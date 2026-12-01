@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    {
+      "package": "/opt/decision-guard",
+      "options": {
+        "screenOutputs": true,
+        "reviewThreshold": 0.35
+      }
+    }
+  ]
+}

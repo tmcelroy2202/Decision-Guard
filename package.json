@@ -1,0 +1,16 @@
+{
+  "name": "decision-guard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "screenshots": "python3 scripts/make_screenshots.py"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./tui": "./tui.js"
+  },
+  "dependencies": {
+    "@opencode/plugin": "^2.2.2",
+    "@opencode/schema": "^2.2.2"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "llmprovider/llm",
+  "providers": {
+    "llmprovider": {
+      "name": "Qwhen",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": { "baseURL": "http://127.0.0.1:8000/v1", "apiKey": "local-test" },
+      "models": {
+        "llm": {
+          "name": "Qwhen 4 27b",
+          "capabilities": { "tools": true },
+          "limit": { "context": 128000, "output": 4096 }
+        }
+      }
+    }
+  }
+}

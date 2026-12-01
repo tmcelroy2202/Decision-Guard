@@ -1,0 +1,41 @@
+name: decision-guard-demo
+
+services:
+  opencode:
+    build:
+      context: .
+    image: decision-guard-demo:opencode
+    stdin_open: true
+    tty: true
+    env_file:
+      - .env
+    environment:
+      TERM: xterm-256color
+      http_proxy: http://mock-proxy:18880
+      https_proxy: http://mock-proxy:18880
+      no_proxy: localhost,127.0.0.1,mock-llm,mock-proxy,api.codiv.ai
+    volumes:
+      - ./demo:/workspace
+    depends_on:
+      mock-llm:
+        condition: service_healthy
+      mock-proxy:
+        condition: service_started
+
+  mock-llm:
+    build:
+      context: .
+      target: mock
+    image: decision-guard-demo:mock
+    command: uvicorn mock_model:app --host 0.0.0.0 --port 8000
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8000), 1).close()"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  mock-proxy:
+    image: decision-guard-demo:mock
+    command: python mock_proxy.py
+    environment:
+      MOCK_PROXY_HOST: 0.0.0.0
